@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "台灣假訊息偵測器",
+  "version": "0.1.0",
+  "description": "反白網頁文字後，透過本機 FastAPI 與自訓練模型檢查假訊息風險。",
+  "permissions": [
+    "contextMenus",
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://localhost:8000/*",
+    "http://127.0.0.1:8000/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "台灣假訊息偵測器",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

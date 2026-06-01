@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>台灣假訊息偵測器</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div>
+          <p class="eyebrow">Local Fact Check</p>
+          <h1>台灣假訊息偵測器</h1>
+        </div>
+        <span id="statusDot" class="status-dot idle" aria-label="狀態"></span>
+      </header>
+
+      <section id="emptyState" class="empty-state">
+        <h2>尚無檢測結果</h2>
+        <p>在網頁上反白中文文字，右鍵選擇「檢查是否為假訊息」。</p>
+      </section>
+
+      <section id="loadingState" class="panel hidden">
+        <p class="section-title">檢測中</p>
+        <div class="skeleton"></div>
+        <div class="skeleton short"></div>
+      </section>
+
+      <section id="errorState" class="panel error hidden">
+        <p class="section-title">連線或模型錯誤</p>
+        <p id="errorMessage"></p>
+      </section>
+
+      <section id="resultState" class="result hidden">
+        <div class="result-topline">
+          <span id="labelBadge" class="label-badge">--</span>
+          <time id="checkedAt"></time>
+        </div>
+
+        <div class="metric">
+          <div class="metric-head">
+            <span>假訊息風險</span>
+            <strong id="riskScore">0%</strong>
+          </div>
+          <div class="meter">
+            <div id="riskBar" class="meter-bar"></div>
+          </div>
+        </div>
+
+        <div class="metric">
+          <div class="metric-head">
+            <span>模型信心</span>
+            <strong id="confidenceScore">0%</strong>
+          </div>
+          <div class="meter muted">
+            <div id="confidenceBar" class="meter-bar"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <p class="section-title">原始文字摘要</p>
+          <p id="textSummary" class="summary"></p>
+        </div>
+
+        <div class="panel">
+          <p class="section-title">判斷說明</p>
+          <p id="explanation" class="explanation"></p>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <button id="refreshButton" type="button">重新整理</button>
+        <button id="clearButton" type="button" class="secondary">清除</button>
+      </footer>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
